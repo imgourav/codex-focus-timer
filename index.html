@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="A quiet, simple timer for focused work.">
+  <title>Still — Focus Timer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Still home"><span class="brand-mark" aria-hidden="true">◒</span> still<span class="brand-period">.</span></a>
+      <div class="topbar-right">
+        <div class="session-pill" aria-label="Completed focus sessions"><span class="sparkle" aria-hidden="true">✳</span><span id="session-count">0</span><span class="session-label">sessions</span></div>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="Focus timer and tasks">
+      <section class="timer-panel" aria-labelledby="timer-heading">
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span id="mode-label">TIME TO FOCUS</span></div>
+        <h1 id="timer-heading">Make room<br>for <em>one thing.</em></h1>
+
+        <div class="timer-card">
+          <div class="timer-topline">
+            <div class="mode-tabs" role="group" aria-label="Timer preset">
+              <button class="mode-tab active" type="button" data-mode="focus" aria-pressed="true">Focus</button>
+              <button class="mode-tab" type="button" data-mode="break" aria-pressed="false">Short break</button>
+            </div>
+            <button class="custom-trigger" id="custom-trigger" type="button">Custom <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <div class="clock-wrap">
+            <svg class="progress-ring" viewBox="0 0 260 260" aria-hidden="true">
+              <circle class="ring-track" cx="130" cy="130" r="118" />
+              <circle class="ring-progress" id="ring-progress" cx="130" cy="130" r="118" />
+            </svg>
+            <div class="clock-face">
+              <div class="timer-digits" id="timer-display" role="timer" aria-live="off">25<span>:</span>00</div>
+              <div class="timer-caption" id="timer-caption">READY WHEN YOU ARE</div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="start-button" class="start-button" type="button"><span class="play-icon" aria-hidden="true">▶</span><span id="start-label">Start focus</span></button>
+            <button id="reset-button" class="reset-button" type="button" aria-label="Reset timer" title="Reset timer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3"/><path d="M3 3v5.3h5.3"/></svg>
+            </button>
+          </div>
+          <div class="preset-note"><span>25 min focus</span><span class="note-divider">·</span><span>5 min reset</span></div>
+        </div>
+        <p class="gentle-note"><span aria-hidden="true">✦</span> Progress, one little interval at a time.</p>
+      </section>
+
+      <aside class="tasks-panel" aria-labelledby="tasks-heading">
+        <div class="tasks-heading-row">
+          <div><div class="eyebrow muted-eyebrow">YOUR SPACE</div><h2 id="tasks-heading">A little list<span class="brand-period">.</span></h2></div>
+          <span class="task-count" id="task-count">0</span>
+        </div>
+        <p class="tasks-intro">Keep your next steps close, and the rest out of mind.</p>
+        <form id="task-form" class="task-form">
+          <label class="visually-hidden" for="task-input">Add a task</label>
+          <input id="task-input" type="text" maxlength="120" placeholder="What’s on your mind?" autocomplete="off">
+          <button type="submit" aria-label="Add task" title="Add task"><span aria-hidden="true">+</span></button>
+        </form>
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">↳</div>
+          <p>Nothing on the list yet.<br><span>That’s a nice place to start.</span></p>
+        </div>
+        <div class="tasks-footer"><span class="footer-spark" aria-hidden="true">✳</span><span>Small steps count, too.</span></div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>TAKE YOUR TIME</span><span>MADE FOR A MOMENT OF FOCUS</span><span>© STILL, 2026</span></footer>
+  </main>
+
+  <dialog id="custom-dialog" class="custom-dialog">
+    <form id="custom-form" method="dialog">
+      <div class="dialog-top"><div class="eyebrow muted-eyebrow">MAKE IT YOURS</div><button class="dialog-close" type="button" id="dialog-close" aria-label="Close">×</button></div>
+      <h2>Set your own<br><em>rhythm.</em></h2>
+      <p>Choose how long you’d like this session to be.</p>
+      <label for="custom-minutes">Minutes</label>
+      <div class="number-field"><button type="button" id="minutes-minus" aria-label="Decrease by one minute">−</button><input id="custom-minutes" type="number" min="1" max="180" value="25" inputmode="numeric"><button type="button" id="minutes-plus" aria-label="Increase by one minute">+</button></div>
+      <button class="start-button dialog-submit" type="submit">Set timer <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
